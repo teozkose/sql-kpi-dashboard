@@ -840,112 +840,112 @@
     "model": "stg_invoice_lines",
     "layer": "staging",
     "rows": 1067371,
-    "seconds": 0.4806171248201281
+    "seconds": 0.48733099992386997
    },
    {
     "model": "int_lines_classified",
     "layer": "intermediate",
     "rows": 1067371,
-    "seconds": 1.6754609160125256
+    "seconds": 0.30044870800338686
    },
    {
     "model": "dim_customer",
     "layer": "marts",
     "rows": 5852,
-    "seconds": 0.02493983320891857
+    "seconds": 0.011426417157053947
    },
    {
     "model": "dim_product",
     "layer": "marts",
     "rows": 4878,
-    "seconds": 0.017478917026892304
+    "seconds": 0.010730542009696364
    },
    {
     "model": "fct_order_lines",
     "layer": "marts",
     "rows": 1003214,
-    "seconds": 0.0728717080783099
+    "seconds": 0.03945404104888439
    },
    {
     "model": "fct_orders",
     "layer": "marts",
     "rows": 39516,
-    "seconds": 0.0721658340189606
+    "seconds": 0.04494533292017877
    },
    {
     "model": "fct_returns",
     "layer": "marts",
     "rows": 17914,
-    "seconds": 0.011520291911438107
+    "seconds": 0.009605749975889921
    },
    {
     "model": "mart_cohort_retention",
     "layer": "marts",
     "rows": 300,
-    "seconds": 0.010647124843671918
+    "seconds": 0.009458957938477397
    },
    {
     "model": "mart_country_revenue",
     "layer": "marts",
     "rows": 37,
-    "seconds": 0.006608082912862301
+    "seconds": 0.004558958113193512
    },
    {
     "model": "mart_weekly_revenue",
     "layer": "marts",
     "rows": 103,
-    "seconds": 0.008803082862868905
+    "seconds": 0.007943541975691915
    },
    {
     "model": "int_customer_snapshots",
     "layer": "intermediate",
     "rows": 24707,
-    "seconds": 0.053955832961946726
+    "seconds": 0.05103741702623665
    },
    {
     "model": "mart_cohort_ltv",
     "layer": "marts",
     "rows": 300,
-    "seconds": 0.009858834091573954
+    "seconds": 0.008943041786551476
    },
    {
     "model": "mart_kpi_summary",
     "layer": "marts",
     "rows": 2,
-    "seconds": 0.006721374811604619
+    "seconds": 0.006464499980211258
    },
    {
     "model": "mart_monthly_revenue",
     "layer": "marts",
     "rows": 24,
-    "seconds": 0.010201999917626381
+    "seconds": 0.009650291176512837
    },
    {
     "model": "mart_top_products",
     "layer": "marts",
     "rows": 3897,
-    "seconds": 0.021170000080019236
+    "seconds": 0.020523207960650325
    },
    {
     "model": "mart_rfm_customers",
     "layer": "marts",
     "rows": 21440,
-    "seconds": 0.025179167045280337
+    "seconds": 0.022219165926799178
    },
    {
     "model": "mart_customer_concentration",
     "layer": "marts",
     "rows": 10,
-    "seconds": 0.0025583331007510424
+    "seconds": 0.00301520898938179
    },
    {
     "model": "mart_rfm_segments",
     "layer": "marts",
     "rows": 30,
-    "seconds": 0.005015917122364044
+    "seconds": 0.005514584016054869
    }
   ],
-  "seconds": 2.5322612919844687,
+  "seconds": 1.0640067080967128,
   "tests": [
    "int_lines_classified: row_id is unique",
    "int_lines_classified: row_id is never null",
@@ -1003,21 +1003,21 @@
   "scans": [
    {
     "query": "Monthly revenue from order lines",
-    "duckdb_ms": 5.6033749133348465,
-    "sqlite_ms": 741.5920000057667
+    "duckdb_ms": 5.528084002435207,
+    "sqlite_ms": 724.312333855778
    },
    {
     "query": "Top 15 products",
-    "duckdb_ms": 5.156375002115965,
-    "sqlite_ms": 479.3641669675708
+    "duckdb_ms": 4.813042003661394,
+    "sqlite_ms": 481.59158299677074
    }
   ],
   "lookup": {
-   "duckdb_sorted": 0.3033689595758915,
-   "duckdb_shuffled": 0.5158716696314514,
-   "sqlite_no_index": 25.679824966937304,
-   "duckdb_index": 0.2662597899325192,
-   "sqlite_index": 0.02195146051235497
+   "duckdb_sorted": 0.3048943751491606,
+   "duckdb_shuffled": 0.5061499995645136,
+   "sqlite_no_index": 24.693666817620397,
+   "duckdb_index": 0.2339358301833272,
+   "sqlite_index": 0.020921664545312524
   },
   "rows": 1003214
  }

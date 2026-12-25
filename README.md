@@ -55,13 +55,13 @@ flowchart LR
   G --> H[README, report page, dashboard]
 ```
 
-- **Layered SQL.** 18 models, one `SELECT` per file. Models name each other with placeholders and a small runner works out the build order. The whole warehouse builds in 2.5 seconds.
+- **Layered SQL.** 18 models, one `SELECT` per file. Models name each other with placeholders and a small runner works out the build order. The whole warehouse builds in 1.1 seconds.
 
 | Layer | Models | Rows | Seconds |
 |---|---|---|---|
-| staging | 1 | 1,067,371 | 0.48 |
-| intermediate | 2 | 1,092,078 | 1.73 |
-| marts | 15 | 1,097,517 | 0.31 |
+| staging | 1 | 1,067,371 | 0.49 |
+| intermediate | 2 | 1,092,078 | 0.35 |
+| marts | 15 | 1,097,517 | 0.21 |
 
 - **One definition per KPI.** `metrics.yaml` holds 11 formulas. The SQL models, the dashboard and this page all read them from there, so "average order value" cannot mean two things.
 - **Snapshots without look-ahead.** For five dates, one model records what was known about each customer before the date and what they spent after it, returns deducted.
@@ -198,17 +198,17 @@ The first version of this project ran on SQLite. The same queries on 1.0 million
 
 | Query | DuckDB | SQLite |
 |---|---|---|
-| Monthly revenue from order lines | 5.6 ms | 742 ms |
-| Top 15 products | 5.2 ms | 479 ms |
-| Lines of one invoice, shuffled table, no index | 0.52 ms | 26 ms |
-| Lines of one invoice, shuffled table, index | 0.27 ms | 0.02 ms |
+| Monthly revenue from order lines | 5.5 ms | 724 ms |
+| Top 15 products | 4.8 ms | 482 ms |
+| Lines of one invoice, shuffled table, no index | 0.51 ms | 25 ms |
+| Lines of one invoice, shuffled table, index | 0.23 ms | 0.02 ms |
 | Lines of one invoice, table sorted by invoice, no index | 0.30 ms | – |
 
 ![Query times in DuckDB and SQLite](results/query_timing.png)
 
-- **Totals:** DuckDB stores columns, so it reads only the ones a query needs and is at least 93 times faster. An index would not help, because every row is needed.
-- **Lookups:** SQLite must read the whole table to find one invoice until it has an index, which makes it 1,170 times faster and quicker than DuckDB. A busy order screen would still want a row store.
-- **In DuckDB, sorting does the job of an index.** It keeps the smallest and largest value of every block and skips blocks that cannot match. On a table sorted by invoice, a lookup takes about as long as on a shuffled table with an index (1.9 times faster than shuffled without one). The fact tables are therefore stored in order and the warehouse has no indexes.
+- **Totals:** DuckDB stores columns, so it reads only the ones a query needs and is at least 100 times faster. An index would not help, because every row is needed.
+- **Lookups:** SQLite must read the whole table to find one invoice until it has an index, which makes it 1,180 times faster and quicker than DuckDB. A busy order screen would still want a row store.
+- **In DuckDB, sorting does the job of an index.** It keeps the smallest and largest value of every block and skips blocks that cannot match. On a table sorted by invoice, a lookup takes about as long as on a shuffled table with an index (2.2 times faster than shuffled without one). The fact tables are therefore stored in order and the warehouse has no indexes.
 
 ## Limitations and next steps
 
