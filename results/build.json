@@ -1,0 +1,172 @@
+{
+ "raw": {
+  "rows": 1067371,
+  "first": "2009-12-01",
+  "last": "2011-12-09",
+  "no_customer_share": 0.22766872999172733,
+  "duplicate_share": 0.032167821685243465
+ },
+ "models": [
+  {
+   "model": "stg_invoice_lines",
+   "layer": "staging",
+   "rows": 1067371,
+   "seconds": 0.4806171248201281
+  },
+  {
+   "model": "int_lines_classified",
+   "layer": "intermediate",
+   "rows": 1067371,
+   "seconds": 1.6754609160125256
+  },
+  {
+   "model": "dim_customer",
+   "layer": "marts",
+   "rows": 5852,
+   "seconds": 0.02493983320891857
+  },
+  {
+   "model": "dim_product",
+   "layer": "marts",
+   "rows": 4878,
+   "seconds": 0.017478917026892304
+  },
+  {
+   "model": "fct_order_lines",
+   "layer": "marts",
+   "rows": 1003214,
+   "seconds": 0.0728717080783099
+  },
+  {
+   "model": "fct_orders",
+   "layer": "marts",
+   "rows": 39516,
+   "seconds": 0.0721658340189606
+  },
+  {
+   "model": "fct_returns",
+   "layer": "marts",
+   "rows": 17914,
+   "seconds": 0.011520291911438107
+  },
+  {
+   "model": "mart_cohort_retention",
+   "layer": "marts",
+   "rows": 300,
+   "seconds": 0.010647124843671918
+  },
+  {
+   "model": "mart_country_revenue",
+   "layer": "marts",
+   "rows": 37,
+   "seconds": 0.006608082912862301
+  },
+  {
+   "model": "mart_weekly_revenue",
+   "layer": "marts",
+   "rows": 103,
+   "seconds": 0.008803082862868905
+  },
+  {
+   "model": "int_customer_snapshots",
+   "layer": "intermediate",
+   "rows": 24707,
+   "seconds": 0.053955832961946726
+  },
+  {
+   "model": "mart_cohort_ltv",
+   "layer": "marts",
+   "rows": 300,
+   "seconds": 0.009858834091573954
+  },
+  {
+   "model": "mart_kpi_summary",
+   "layer": "marts",
+   "rows": 2,
+   "seconds": 0.006721374811604619
+  },
+  {
+   "model": "mart_monthly_revenue",
+   "layer": "marts",
+   "rows": 24,
+   "seconds": 0.010201999917626381
+  },
+  {
+   "model": "mart_top_products",
+   "layer": "marts",
+   "rows": 3897,
+   "seconds": 0.021170000080019236
+  },
+  {
+   "model": "mart_rfm_customers",
+   "layer": "marts",
+   "rows": 21440,
+   "seconds": 0.025179167045280337
+  },
+  {
+   "model": "mart_customer_concentration",
+   "layer": "marts",
+   "rows": 10,
+   "seconds": 0.0025583331007510424
+  },
+  {
+   "model": "mart_rfm_segments",
+   "layer": "marts",
+   "rows": 30,
+   "seconds": 0.005015917122364044
+  }
+ ],
+ "seconds": 2.5322612919844687,
+ "tests": [
+  "int_lines_classified: row_id is unique",
+  "int_lines_classified: row_id is never null",
+  "int_lines_classified: invoice is never null",
+  "int_lines_classified: stock_code is never null",
+  "int_lines_classified: invoice_at is never null",
+  "int_lines_classified: unit_price is never null",
+  "int_lines_classified: status is never null",
+  "int_lines_classified: status has only known values",
+  "dim_customer: customer_id is unique",
+  "dim_customer: customer_id is never null",
+  "dim_customer: first_order_at is never null",
+  "dim_customer: country is never null",
+  "dim_product: stock_code is unique",
+  "dim_product: stock_code is never null",
+  "fct_orders: invoice is unique",
+  "fct_orders: invoice is never null",
+  "fct_orders: order_at is never null",
+  "fct_orders: order_value is never null",
+  "fct_orders: order_value is positive",
+  "fct_orders: units is positive",
+  "fct_orders: fiscal_year has only known values",
+  "fct_orders: customer_id exists in dim_customer",
+  "fct_order_lines: invoice is never null",
+  "fct_order_lines: stock_code is never null",
+  "fct_order_lines: quantity is positive",
+  "fct_order_lines: unit_price is positive",
+  "fct_order_lines: invoice exists in fct_orders",
+  "fct_order_lines: stock_code exists in dim_product",
+  "fct_returns: invoice is never null",
+  "fct_returns: return_date is never null",
+  "fct_returns: returned_value is positive",
+  "mart_rfm_customers: snapshot_date, customer_id is unique",
+  "mart_rfm_customers: recency_days is never null",
+  "mart_rfm_customers: orders_12m is never null",
+  "mart_rfm_customers: net_12m is never null",
+  "mart_rfm_customers: recency_days is positive",
+  "mart_rfm_customers: orders_12m is positive",
+  "mart_rfm_customers: tenure_days is positive",
+  "mart_rfm_customers: segment has only known values",
+  "mart_rfm_customers: r_score has only known values",
+  "mart_rfm_customers: f_score has only known values",
+  "mart_rfm_customers: m_score has only known values",
+  "mart_weekly_revenue: week_start is unique",
+  "mart_cohort_ltv: cohort_month, months_since is unique",
+  "cohort ltv reconciles",
+  "monthly matches fiscal year",
+  "one customer per invoice",
+  "retention within bounds",
+  "revenue reconciles across layers",
+  "rows reconcile"
+ ]
+}

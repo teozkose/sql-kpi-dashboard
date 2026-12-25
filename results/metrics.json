@@ -1,94 +1,1024 @@
 {
- "period": {
-  "fy2010": "2009-12 to 2010-11",
-  "fy2011": "2010-12 to 2011-11",
-  "data_end": "2011-12-09"
+ "cleaning": {
+  "statuses": [
+   {
+    "status": "sale",
+    "n": 1003214,
+    "value": 19642692.15
+   },
+   {
+    "status": "duplicate: sheet overlap",
+    "n": 22523,
+    "value": 377488.45
+   },
+   {
+    "status": "return",
+    "n": 17914,
+    "value": -716425.97
+   },
+   {
+    "status": "duplicate: repeated line",
+    "n": 11812,
+    "value": 54228.42
+   },
+   {
+    "status": "not a product",
+    "n": 5980,
+    "value": -70732.5
+   },
+   {
+    "status": "bad quantity or price",
+    "n": 5928,
+    "value": 0.0
+   }
+  ],
+  "growth_as_cleaned": 0.02516658146470485,
+  "growth_with_sheet_overlap": 0.06871873515065863,
+  "growth_with_repeated_lines": 0.02405348125051021,
+  "sheet_overlap_value": 409210.43
  },
- "fy2011": {
-  "revenue": 9632333.24,
-  "orders": 18957.0,
-  "customers": 4293.0,
-  "avg_order_value": 508.11,
-  "revenue_per_customer": 1915.91,
-  "orders_per_customer": 4.11
+ "kpis": {
+  "fy2010": {
+   "revenue": 9395871.28,
+   "orders": 19743.0,
+   "customers": 4239.0,
+   "avg_order_value": 475.90899458035756,
+   "revenue_per_customer": 1965.4022953526776,
+   "orders_per_customer": 4.291578202406228,
+   "guest_revenue_share": 0.11329773666290584,
+   "returned_value": 240524.81,
+   "return_rate": 0.02559898947444925,
+   "net_revenue": 9155346.47
+  },
+  "fy2011": {
+   "revenue": 9632333.24,
+   "orders": 18957.0,
+   "customers": 4293.0,
+   "avg_order_value": 508.11485150604,
+   "revenue_per_customer": 1915.9095178197065,
+   "orders_per_customer": 4.105753552294432,
+   "guest_revenue_share": 0.14610516942621887,
+   "returned_value": 301809.8,
+   "return_rate": 0.031332989887297547,
+   "net_revenue": 9330523.44
+  },
+  "growth": {
+   "revenue": 0.02516658146470485,
+   "orders": -0.03981157878741837,
+   "customers": 0.01273885350318471,
+   "avg_order_value": 0.06767230141149283,
+   "revenue_per_customer": -0.02518200861472486,
+   "orders_per_customer": -0.04329984013983634,
+   "guest_revenue_share": 0.2895682979168843,
+   "returned_value": 0.2547969583678291,
+   "return_rate": 0.22399323295833584,
+   "net_revenue": 0.019133843877346957
+  },
+  "revenue_growth_ci": [
+   -0.034825557393929736,
+   0.08899650245671392
+  ],
+  "matched_weeks": 51,
+  "aov_growth_ci": [
+   0.015589231757312628,
+   0.11979787787859295
+  ],
+  "peak_month": {
+   "month": "2011-11",
+   "revenue": 1452112.69
+  },
+  "autumn_share": 0.37205289317835105,
+  "returning_share": 0.9118973326729272,
+  "new_customers_autumn": {
+   "2010": 940,
+   "2011": 600
+  }
  },
- "fy2010": {
-  "revenue": 9395871.28,
-  "orders": 19743.0,
-  "customers": 4239.0,
-  "avg_order_value": 475.91,
-  "revenue_per_customer": 1965.4,
-  "orders_per_customer": 4.29
+ "anomalies": {
+  "weeks": 103,
+  "flagged": [
+   {
+    "week_start": "2010-05-31",
+    "revenue": 106596.85,
+    "prior_mean": 157458.09125,
+    "z_score": -3.282600746400247,
+    "trading_days": 5.0,
+    "largest_order": 2999.77,
+    "largest_order_share": 0.028141263086104325
+   },
+   {
+    "week_start": "2010-09-20",
+    "revenue": 239313.56,
+    "prior_mean": 149701.025,
+    "z_score": 5.099814279061619,
+    "trading_days": 6.0,
+    "largest_order": 14662.58,
+    "largest_order_share": 0.06126932381098672
+   },
+   {
+    "week_start": "2010-09-27",
+    "revenue": 306340.58,
+    "prior_mean": 160230.49875,
+    "z_score": 4.013758508159436,
+    "trading_days": 6.0,
+    "largest_order": 33167.8,
+    "largest_order_share": 0.10827099694072526
+   },
+   {
+    "week_start": "2010-12-20",
+    "revenue": 85158.06,
+    "prior_mean": 291541.07375,
+    "z_score": -3.6035614619874057,
+    "trading_days": 4.0,
+    "largest_order": 18745.86,
+    "largest_order_share": 0.2201301908474665
+   },
+   {
+    "week_start": "2010-12-27",
+    "revenue": 0.0,
+    "prior_mean": 275640.7125,
+    "z_score": -3.0475968987694992,
+    "trading_days": 0.0,
+    "largest_order": null,
+    "largest_order_share": null
+   },
+   {
+    "week_start": "2011-03-28",
+    "revenue": 186550.75,
+    "prior_mean": 133140.595,
+    "z_score": 3.328068972908207,
+    "trading_days": 6.0,
+    "largest_order": 21389.6,
+    "largest_order_share": 0.11465834364107354
+   },
+   {
+    "week_start": "2011-04-25",
+    "revenue": 83375.41,
+    "prior_mean": 143539.92,
+    "z_score": -2.9671125572210326,
+    "trading_days": 4.0,
+    "largest_order": 4390.56,
+    "largest_order_share": 0.05266013084673287
+   },
+   {
+    "week_start": "2011-09-12",
+    "revenue": 223863.7,
+    "prior_mean": 171431.80125,
+    "z_score": 3.8222359963870822,
+    "trading_days": 6.0,
+    "largest_order": 13249.94,
+    "largest_order_share": 0.05918753241369637
+   },
+   {
+    "week_start": "2011-09-19",
+    "revenue": 328713.43,
+    "prior_mean": 175942.11875,
+    "z_score": 6.7029037679300325,
+    "trading_days": 6.0,
+    "largest_order": 31698.16,
+    "largest_order_share": 0.0964309854939605
+   }
+  ],
+  "most_dominated_week": {
+   "week_start": "2011-01-17",
+   "revenue": 209331.26,
+   "prior_mean": 190708.13,
+   "z_score": 0.1635405591539967,
+   "trading_days": 6.0,
+   "largest_order": 77183.6,
+   "largest_order_share": 0.36871511689176284
+  },
+  "sensitivity": [
+   {
+    "window": 6,
+    "threshold": 2.0,
+    "flags": 16
+   },
+   {
+    "window": 6,
+    "threshold": 2.5,
+    "flags": 12
+   },
+   {
+    "window": 6,
+    "threshold": 3.0,
+    "flags": 9
+   },
+   {
+    "window": 8,
+    "threshold": 2.0,
+    "flags": 14
+   },
+   {
+    "window": 8,
+    "threshold": 2.5,
+    "flags": 9
+   },
+   {
+    "window": 8,
+    "threshold": 3.0,
+    "flags": 8
+   },
+   {
+    "window": 12,
+    "threshold": 2.0,
+    "flags": 15
+   },
+   {
+    "window": 12,
+    "threshold": 2.5,
+    "flags": 10
+   },
+   {
+    "window": 12,
+    "threshold": 3.0,
+    "flags": 6
+   }
+  ],
+  "window": 8,
+  "threshold": 2.5
  },
- "growth": {
-  "revenue": 0.0252,
-  "orders": -0.0398,
-  "customers": 0.0127,
-  "avg_order_value": 0.0677,
-  "revenue_per_customer": -0.0252,
-  "orders_per_customer": -0.042
+ "cohorts": {
+  "size": 3288,
+  "retention": [
+   1.0,
+   0.20194647201946472,
+   0.20590024330900245,
+   0.2119829683698297,
+   0.18704379562043796,
+   0.1867396593673966,
+   0.18552311435523114,
+   0.1882603406326034,
+   0.1639294403892944,
+   0.14993917274939172,
+   0.1332116788321168,
+   0.13838199513381996,
+   0.1843065693430657
+  ],
+  "ltv_curve": [
+   450.5113108272506,
+   533.2143917274939,
+   623.092804136253,
+   719.2763990267639,
+   812.2436982968369,
+   904.0033181265208,
+   993.5034032846715,
+   1080.990894160584,
+   1172.9940267639902,
+   1252.2173996350366,
+   1316.1021107055963,
+   1386.423290754258,
+   1505.643789537713
+  ],
+  "ltv_12m": 1505.643789537713,
+  "ltv_12m_ci": [
+   1376.5679500456206,
+   1680.6788815389293
+  ],
+  "ltv_12m_median": 723.2,
+  "first_month_share": 0.29921506929974045,
+  "existing_customers_ltv_12m": 5111.057981072555
  },
- "peak_month": {
-  "month": "2011-11",
-  "revenue": 1452112.69
+ "segments": [
+  {
+   "segment": "Champions",
+   "customers_then": 931,
+   "customers_now": 951,
+   "customer_share": 0.22152341020265548,
+   "net_revenue_12m": 5258012.18,
+   "net_revenue_share": 0.6629491611691417,
+   "recency_days": 12.318611987381704,
+   "orders": 10.67192429022082,
+   "returned": 0.9301825993555317,
+   "clv_revenue": 4565.040365198711,
+   "clv_revenue_ci": [
+    3696.7490496777664,
+    5589.710617883996
+   ],
+   "clv_median": 1735.18,
+   "clv_margin": 1826.0161460794843,
+   "clv_margin_range": [
+    1369.5121095596132,
+    2282.5201825993554
+   ],
+   "value_if_back": 4908.122020785219,
+   "break_even_lift": 0.002546798948164741,
+   "break_even_range": [
+    0.002037439158531793,
+    0.0033957319308863215
+   ]
+  },
+  {
+   "segment": "Loyal",
+   "customers_then": 610,
+   "customers_now": 603,
+   "customer_share": 0.14046121593291405,
+   "net_revenue_12m": 995310.2599999999,
+   "net_revenue_share": 0.12549231142519726,
+   "recency_days": 36.45273631840796,
+   "orders": 4.391376451077944,
+   "returned": 0.8065573770491803,
+   "clv_revenue": 1649.3420819672133,
+   "clv_revenue_ci": [
+    1190.4417893442621,
+    2434.87811352459
+   ],
+   "clv_median": 604.7950000000001,
+   "clv_margin": 659.7368327868853,
+   "clv_margin_range": [
+    494.802624590164,
+    824.6710409836066
+   ],
+   "value_if_back": 2044.9888617886181,
+   "break_even_lift": 0.006112502729754267,
+   "break_even_range": [
+    0.0048900021838034135,
+    0.008150003639672356
+   ]
+  },
+  {
+   "segment": "New or promising",
+   "customers_then": 546,
+   "customers_now": 535,
+   "customer_share": 0.12462147682273468,
+   "net_revenue_12m": 255142.13,
+   "net_revenue_share": 0.03216924101199175,
+   "recency_days": 15.540186915887851,
+   "orders": 1.4822429906542056,
+   "returned": 0.5769230769230769,
+   "clv_revenue": 543.1724725274725,
+   "clv_revenue_ci": [
+    458.837418040293,
+    630.1780338827838
+   ],
+   "clv_median": 170.315,
+   "clv_margin": 217.268989010989,
+   "clv_margin_range": [
+    162.95174175824172,
+    271.5862362637362
+   ],
+   "value_if_back": 948.0347619047619,
+   "break_even_lift": 0.013185170525694003,
+   "break_even_range": [
+    0.010548136420555203,
+    0.017580227367592006
+   ]
+  },
+  {
+   "segment": "Needs attention",
+   "customers_then": 445,
+   "customers_now": 471,
+   "customer_share": 0.10971348707197764,
+   "net_revenue_12m": 233964.63999999996,
+   "net_revenue_share": 0.0294991066055766,
+   "recency_days": 49.7791932059448,
+   "orders": 1.365180467091295,
+   "returned": 0.5460674157303371,
+   "clv_revenue": 433.981595505618,
+   "clv_revenue_ci": [
+    359.9089511235955,
+    515.0865337078652
+   ],
+   "clv_median": 110.95,
+   "clv_margin": 173.5926382022472,
+   "clv_margin_range": [
+    130.1944786516854,
+    216.990797752809
+   ],
+   "value_if_back": 795.4088888888888,
+   "break_even_lift": 0.01571518771617114,
+   "break_even_range": [
+    0.012572150172936912,
+    0.020953583621561522
+   ]
+  },
+  {
+   "segment": "At risk",
+   "customers_then": 466,
+   "customers_now": 387,
+   "customer_share": 0.09014675052410902,
+   "net_revenue_12m": 603336.27,
+   "net_revenue_share": 0.07607081543493474,
+   "recency_days": 133.67700258397932,
+   "orders": 4.330749354005168,
+   "returned": 0.6824034334763949,
+   "clv_revenue": 977.1275536480688,
+   "clv_revenue_ci": [
+    820.2142027896996,
+    1139.301361051502
+   ],
+   "clv_median": 370.85,
+   "clv_margin": 390.8510214592275,
+   "clv_margin_range": [
+    293.1382660944206,
+    488.5637768240344
+   ],
+   "value_if_back": 1433.3532704402517,
+   "break_even_lift": 0.008720808929511598,
+   "break_even_range": [
+    0.006976647143609279,
+    0.0116277452393488
+   ]
+  },
+  {
+   "segment": "Lapsed",
+   "customers_then": 1241,
+   "customers_now": 1346,
+   "customer_share": 0.3135336594456091,
+   "net_revenue_12m": 585479.46,
+   "net_revenue_share": 0.0738193643531579,
+   "recency_days": 205.28454680534918,
+   "orders": 1.275631500742942,
+   "returned": 0.3819500402900886,
+   "clv_revenue": 261.1588799355359,
+   "clv_revenue_ci": [
+    220.22454351329577,
+    313.59113477034646
+   ],
+   "clv_median": 0.0,
+   "clv_margin": 104.46355197421435,
+   "clv_margin_range": [
+    78.34766398066076,
+    130.57943996776794
+   ],
+   "value_if_back": 685.4721097046414,
+   "break_even_lift": 0.01823560699703164,
+   "break_even_range": [
+    0.014588485597625314,
+    0.024314142662708857
+   ]
+  }
+ ],
+ "ties": {
+  "customers": 4293,
+  "changed": 551,
+  "share": 0.12834847426042395
  },
- "nov_2011_yoy": 0.0158,
- "sep_nov_share_fy2011": 0.3721,
- "retention": {
-  "month_1_first_year_cohorts": 0.2019,
-  "month_3_first_year_cohorts": 0.212,
-  "month_12_first_year_cohorts": 0.1843,
-  "dec2009_cohort_size": 951,
-  "dec2009_month_12": 0.3764,
-  "dec2009_month_23": 0.4059
- },
- "returning_revenue_share_fy2011": 0.9119,
- "rfm": {
-  "champions_customer_share": 0.2562,
-  "champions_revenue_share": 0.6841,
-  "champions_avg_orders": 9.71,
-  "at_risk_customers": 668,
-  "at_risk_revenue": 863978.93
+ "value": {
+  "scores": {
+   "run_rate": {
+    "capture": 0.6048870766286422,
+    "capture_ci": [
+     0.5477808835639589,
+     0.6549649458993941
+    ],
+    "capture_by_snapshot": [
+     0.5955441518298106,
+     0.6408137727549361,
+     0.5783033053011798
+    ],
+    "vs_baseline": 0.0,
+    "vs_baseline_ci": [
+     0.0,
+     0.0
+    ],
+    "mae": 348.9250507437248,
+    "bias": 0.033866671995113284,
+    "spearman": 0.5017608729985312,
+    "bias_by_snapshot": [
+     0.37467676772950886,
+     0.19028339712122389,
+     -0.25037448615940094
+    ]
+   },
+   "same_season": {
+    "capture": 0.5269861695037088,
+    "capture_ci": [
+     0.4669241737452262,
+     0.5799872514465835
+    ],
+    "capture_by_snapshot": [
+     0.4837808607572996,
+     0.5563314894571693,
+     0.5408461582966574
+    ],
+    "vs_baseline": -0.07790090712493336,
+    "vs_baseline_ci": [
+     -0.11097401007737663,
+     -0.05336246791622269
+    ],
+    "mae": 436.3630399752092,
+    "bias": 0.16813038800141689,
+    "spearman": 0.3371675467563446,
+    "bias_by_snapshot": [
+     0.2870761525191421,
+     0.11103397694328376,
+     0.13839930887656893
+    ]
+   },
+   "segment_mean": {
+    "capture": 0.316674960317521,
+    "capture_ci": [
+     0.2514923210502673,
+     0.3976147066041862
+    ],
+    "capture_by_snapshot": [
+     0.3237230923994405,
+     0.33118445597650636,
+     0.2951173325766162
+    ],
+    "vs_baseline": -0.28821211631112115,
+    "vs_baseline_ci": [
+     -0.3675366744522242,
+     -0.21035036843230243
+    ],
+    "mae": 462.5025215894943,
+    "bias": -0.252721845540844,
+    "spearman": 0.4722495639769379,
+    "bias_by_snapshot": [
+     -0.03604673320287943,
+     -0.1396324202242578,
+     -0.44191995970861786
+    ]
+   },
+   "bgnbd": {
+    "capture": 0.6074435198762463,
+    "capture_ci": [
+     0.5509539132984168,
+     0.6594857504580002
+    ],
+    "capture_by_snapshot": [
+     0.6002910811110252,
+     0.6451218815163903,
+     0.5769175970013233
+    ],
+    "vs_baseline": 0.0025564432476041787,
+    "vs_baseline_ci": [
+     -0.005366316438085673,
+     0.01131762373637751
+    ],
+    "mae": 347.20138034809537,
+    "bias": -0.0456348087422922,
+    "spearman": 0.5239229930428119,
+    "bias_by_snapshot": [
+     0.30674692783767843,
+     0.09983400363862938,
+     -0.32941362662573337
+    ]
+   },
+   "gbm": {
+    "capture": 0.6073975087685594,
+    "capture_ci": [
+     0.551323412412475,
+     0.6589564100474363
+    ],
+    "capture_by_snapshot": [
+     0.594420309687585,
+     0.6478683450196492,
+     0.5799038715984439
+    ],
+    "vs_baseline": 0.002510432139917196,
+    "vs_baseline_ci": [
+     -0.006625930574369015,
+     0.01254755358736893
+    ],
+    "mae": 312.6819203689307,
+    "bias": -0.27345366842848606,
+    "spearman": 0.5216959195381665,
+    "bias_by_snapshot": [
+     -0.19976493993084254,
+     -0.19785442378200224,
+     -0.36089884936544325
+    ]
+   },
+   "perfect": {
+    "capture": 0.7208711019418526
+   }
+  },
+  "best": "bgnbd",
+  "tuning": [
+   {
+    "max_depth": 2,
+    "tweedie_variance_power": 1.3,
+    "deviance": 38.67203033522231
+   },
+   {
+    "max_depth": 2,
+    "tweedie_variance_power": 1.6,
+    "deviance": 39.58246366869823
+   },
+   {
+    "max_depth": 3,
+    "tweedie_variance_power": 1.3,
+    "deviance": 39.257608797003826
+   },
+   {
+    "max_depth": 3,
+    "tweedie_variance_power": 1.6,
+    "deviance": 41.86264493001117
+   },
+   {
+    "max_depth": 4,
+    "tweedie_variance_power": 1.3,
+    "deviance": 41.2054199309828
+   },
+   {
+    "max_depth": 4,
+    "tweedie_variance_power": 1.6,
+    "deviance": 47.02443710050586
+   }
+  ],
+  "params": {
+   "n_estimators": 200,
+   "learning_rate": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "min_child_weight": 20,
+   "n_jobs": 4,
+   "max_depth": 2,
+   "tweedie_variance_power": 1.3
+  },
+  "sensitivity": [
+   {
+    "share": 0.05,
+    "run_rate": 0.4916862241316906,
+    "same_season": 0.42323169498168095,
+    "segment_mean": 0.15253990005415327,
+    "bgnbd": 0.4942656900618467,
+    "gbm": 0.4860267627436059
+   },
+   {
+    "share": 0.1,
+    "run_rate": 0.6048870766286422,
+    "same_season": 0.5269861695037088,
+    "segment_mean": 0.316674960317521,
+    "bgnbd": 0.6074435198762463,
+    "gbm": 0.6073975087685594
+   },
+   {
+    "share": 0.2,
+    "run_rate": 0.7360304944210586,
+    "same_season": 0.6393214095615943,
+    "segment_mean": 0.5794036503083038,
+    "bgnbd": 0.738978596095965,
+    "gbm": 0.7379511818780085
+   }
+  ],
+  "segments": [
+   {
+    "segment": "Champions",
+    "rows": 3027,
+    "actual": 1307.4826461843409,
+    "predicted": 1178.418608238399,
+    "mae": 742.0944298119724,
+    "bias": -0.09871185542889815
+   },
+   {
+    "segment": "Loyal",
+    "rows": 1850,
+    "actual": 343.337972972973,
+    "predicted": 352.44057052731233,
+    "mae": 356.07065027957685,
+    "bias": 0.026512061790077368
+   },
+   {
+    "segment": "At risk",
+    "rows": 976,
+    "actual": 238.65177254098361,
+    "predicted": 222.74704433472056,
+    "mae": 289.3264499945949,
+    "bias": -0.06664408161280988
+   },
+   {
+    "segment": "New or promising",
+    "rows": 1452,
+    "actual": 209.80902892561986,
+    "predicted": 234.28631616479007,
+    "mae": 284.38260022602145,
+    "bias": 0.11666460382812094
+   },
+   {
+    "segment": "Needs attention",
+    "rows": 1396,
+    "actual": 118.44333094555876,
+    "predicted": 155.31326523812032,
+    "mae": 189.82531082357215,
+    "bias": 0.31128754990442187
+   },
+   {
+    "segment": "Lapsed",
+    "rows": 4207,
+    "actual": 88.6272973615403,
+    "predicted": 99.00496237704512,
+    "mae": 146.49930849596936,
+    "bias": 0.11709332592159338
+   }
+  ],
+  "rows": 12908,
+  "snapshots": [
+   "2011-03-01",
+   "2011-06-01",
+   "2011-09-01"
+  ],
+  "horizon_months": 3,
+  "zero_share": 0.5892469786179114
  },
  "concentration": {
-  "top10pct_share": 0.6059,
-  "top20pct_share": 0.7404
+  "top10": 0.6006527696520744,
+  "top20": 0.7371566701355714
  },
- "top_product": {
-  "description": "REGENCY CAKESTAND 3 TIER",
-  "revenue": 168162.42,
-  "top15_share": 0.1064
+ "products": {
+  "count": 3897,
+  "top5": [
+   {
+    "description": "REGENCY CAKESTAND 3 TIER",
+    "revenue": 168162.42,
+    "units": 13402.0,
+    "share": 0.017458119005027282,
+    "returned_value": 9593.1
+   },
+   {
+    "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+    "revenue": 102236.34,
+    "units": 36826.0,
+    "share": 0.010613870746855514,
+    "returned_value": 6621.35
+   },
+   {
+    "description": "PARTY BUNTING",
+    "revenue": 98526.75,
+    "units": 18147.0,
+    "share": 0.010228752218709575,
+    "returned_value": 1201.35
+   },
+   {
+    "description": "JUMBO BAG RED RETROSPOT",
+    "revenue": 91932.91,
+    "units": 47266.0,
+    "share": 0.009544199490340723,
+    "returned_value": 1952.82
+   },
+   {
+    "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+    "revenue": 81448.21,
+    "units": 77826.0,
+    "share": 0.008455709325106364,
+    "returned_value": 77479.64
+   }
+  ],
+  "top15_share": 0.10637656053519177
  },
  "countries": {
-  "uk_share": 0.8235,
   "count": 37,
-  "next": [
+  "uk_share": 0.8235290239942579
+ },
+ "economics": {
+  "margin": 0.4,
+  "margin_range": [
+   0.3,
+   0.5
+  ],
+  "contact_cost": 5.0
+ },
+ "definitions": {
+  "revenue": {
+   "label": "Revenue",
+   "definition": "Quantity times unit price over all sale lines, guest checkouts included, before returns.",
+   "sql": "SUM(order_value)"
+  },
+  "orders": {
+   "label": "Orders",
+   "definition": "Invoices with at least one valid sale line.",
+   "sql": "COUNT(*)"
+  },
+  "customers": {
+   "label": "Customers",
+   "definition": "Distinct customer ids with an order. Guest checkouts have no id and are not counted.",
+   "sql": "COUNT(DISTINCT customer_id)"
+  },
+  "avg_order_value": {
+   "label": "Average order value",
+   "definition": "Revenue divided by orders.",
+   "sql": "SUM(order_value) / COUNT(*)"
+  },
+  "revenue_per_customer": {
+   "label": "Revenue per customer",
+   "definition": "Revenue from known customers divided by known customers.",
+   "sql": "SUM(order_value) FILTER (WHERE customer_id IS NOT NULL) / COUNT(DISTINCT customer_id)"
+  },
+  "orders_per_customer": {
+   "label": "Orders per customer",
+   "definition": "Orders from known customers divided by known customers.",
+   "sql": "COUNT(customer_id) / COUNT(DISTINCT customer_id)"
+  },
+  "guest_revenue_share": {
+   "label": "Guest revenue share",
+   "definition": "Share of revenue from invoices without a customer id.",
+   "sql": "COALESCE(SUM(order_value) FILTER (WHERE customer_id IS NULL), 0) / SUM(order_value)"
+  },
+  "return_rate": {
+   "label": "Return rate",
+   "definition": "Value of cancelled lines in the period divided by revenue in the same period.",
+   "sql": "returned_value / revenue"
+  },
+  "net_revenue": {
+   "label": "Net revenue",
+   "definition": "Revenue minus the value of lines cancelled in the same period.",
+   "sql": "revenue - returned_value"
+  },
+  "retention_rate": {
+   "label": "Cohort retention",
+   "definition": "Share of a first-order month's customers who order again N months later.",
+   "sql": "active_customers / cohort_size"
+  },
+  "cumulative_ltv": {
+   "label": "Cumulative value per customer",
+   "definition": "Net revenue to date from a cohort divided by every customer who joined it, active or not.",
+   "sql": "cumulative_net_revenue / cohort_size"
+  }
+ },
+ "build": {
+  "raw": {
+   "rows": 1067371,
+   "first": "2009-12-01",
+   "last": "2011-12-09",
+   "no_customer_share": 0.22766872999172733,
+   "duplicate_share": 0.032167821685243465
+  },
+  "models": [
    {
-    "country": "Netherlands",
-    "share": 0.0331
+    "model": "stg_invoice_lines",
+    "layer": "staging",
+    "rows": 1067371,
+    "seconds": 0.4806171248201281
    },
    {
-    "country": "EIRE",
-    "share": 0.0304
+    "model": "int_lines_classified",
+    "layer": "intermediate",
+    "rows": 1067371,
+    "seconds": 1.6754609160125256
    },
    {
-    "country": "Germany",
-    "share": 0.0242
+    "model": "dim_customer",
+    "layer": "marts",
+    "rows": 5852,
+    "seconds": 0.02493983320891857
+   },
+   {
+    "model": "dim_product",
+    "layer": "marts",
+    "rows": 4878,
+    "seconds": 0.017478917026892304
+   },
+   {
+    "model": "fct_order_lines",
+    "layer": "marts",
+    "rows": 1003214,
+    "seconds": 0.0728717080783099
+   },
+   {
+    "model": "fct_orders",
+    "layer": "marts",
+    "rows": 39516,
+    "seconds": 0.0721658340189606
+   },
+   {
+    "model": "fct_returns",
+    "layer": "marts",
+    "rows": 17914,
+    "seconds": 0.011520291911438107
+   },
+   {
+    "model": "mart_cohort_retention",
+    "layer": "marts",
+    "rows": 300,
+    "seconds": 0.010647124843671918
+   },
+   {
+    "model": "mart_country_revenue",
+    "layer": "marts",
+    "rows": 37,
+    "seconds": 0.006608082912862301
+   },
+   {
+    "model": "mart_weekly_revenue",
+    "layer": "marts",
+    "rows": 103,
+    "seconds": 0.008803082862868905
+   },
+   {
+    "model": "int_customer_snapshots",
+    "layer": "intermediate",
+    "rows": 24707,
+    "seconds": 0.053955832961946726
+   },
+   {
+    "model": "mart_cohort_ltv",
+    "layer": "marts",
+    "rows": 300,
+    "seconds": 0.009858834091573954
+   },
+   {
+    "model": "mart_kpi_summary",
+    "layer": "marts",
+    "rows": 2,
+    "seconds": 0.006721374811604619
+   },
+   {
+    "model": "mart_monthly_revenue",
+    "layer": "marts",
+    "rows": 24,
+    "seconds": 0.010201999917626381
+   },
+   {
+    "model": "mart_top_products",
+    "layer": "marts",
+    "rows": 3897,
+    "seconds": 0.021170000080019236
+   },
+   {
+    "model": "mart_rfm_customers",
+    "layer": "marts",
+    "rows": 21440,
+    "seconds": 0.025179167045280337
+   },
+   {
+    "model": "mart_customer_concentration",
+    "layer": "marts",
+    "rows": 10,
+    "seconds": 0.0025583331007510424
+   },
+   {
+    "model": "mart_rfm_segments",
+    "layer": "marts",
+    "rows": 30,
+    "seconds": 0.005015917122364044
    }
+  ],
+  "seconds": 2.5322612919844687,
+  "tests": [
+   "int_lines_classified: row_id is unique",
+   "int_lines_classified: row_id is never null",
+   "int_lines_classified: invoice is never null",
+   "int_lines_classified: stock_code is never null",
+   "int_lines_classified: invoice_at is never null",
+   "int_lines_classified: unit_price is never null",
+   "int_lines_classified: status is never null",
+   "int_lines_classified: status has only known values",
+   "dim_customer: customer_id is unique",
+   "dim_customer: customer_id is never null",
+   "dim_customer: first_order_at is never null",
+   "dim_customer: country is never null",
+   "dim_product: stock_code is unique",
+   "dim_product: stock_code is never null",
+   "fct_orders: invoice is unique",
+   "fct_orders: invoice is never null",
+   "fct_orders: order_at is never null",
+   "fct_orders: order_value is never null",
+   "fct_orders: order_value is positive",
+   "fct_orders: units is positive",
+   "fct_orders: fiscal_year has only known values",
+   "fct_orders: customer_id exists in dim_customer",
+   "fct_order_lines: invoice is never null",
+   "fct_order_lines: stock_code is never null",
+   "fct_order_lines: quantity is positive",
+   "fct_order_lines: unit_price is positive",
+   "fct_order_lines: invoice exists in fct_orders",
+   "fct_order_lines: stock_code exists in dim_product",
+   "fct_returns: invoice is never null",
+   "fct_returns: return_date is never null",
+   "fct_returns: returned_value is positive",
+   "mart_rfm_customers: snapshot_date, customer_id is unique",
+   "mart_rfm_customers: recency_days is never null",
+   "mart_rfm_customers: orders_12m is never null",
+   "mart_rfm_customers: net_12m is never null",
+   "mart_rfm_customers: recency_days is positive",
+   "mart_rfm_customers: orders_12m is positive",
+   "mart_rfm_customers: tenure_days is positive",
+   "mart_rfm_customers: segment has only known values",
+   "mart_rfm_customers: r_score has only known values",
+   "mart_rfm_customers: f_score has only known values",
+   "mart_rfm_customers: m_score has only known values",
+   "mart_weekly_revenue: week_start is unique",
+   "mart_cohort_ltv: cohort_month, months_since is unique",
+   "cohort ltv reconciles",
+   "monthly matches fiscal year",
+   "one customer per invoice",
+   "retention within bounds",
+   "revenue reconciles across layers",
+   "rows reconcile"
   ]
  },
- "return_rate_fy2011": 0.0313,
- "etl": {
-  "raw_lines": 1067371,
-  "duplicates_dropped": 34335,
-  "non_product_lines_dropped": 5980,
-  "other_lines_dropped": 5928,
-  "sales_lines": 1003214,
-  "return_lines": 17914,
-  "rows_dim_customer": 5852,
-  "rows_dim_product": 4878,
-  "rows_fact_orders": 39516,
-  "rows_fact_order_lines": 1003214,
-  "rows_fact_returns": 17914
+ "benchmark": {
+  "scans": [
+   {
+    "query": "Monthly revenue from order lines",
+    "duckdb_ms": 5.6033749133348465,
+    "sqlite_ms": 741.5920000057667
+   },
+   {
+    "query": "Top 15 products",
+    "duckdb_ms": 5.156375002115965,
+    "sqlite_ms": 479.3641669675708
+   }
+  ],
+  "lookup": {
+   "duckdb_sorted": 0.3033689595758915,
+   "duckdb_shuffled": 0.5158716696314514,
+   "sqlite_no_index": 25.679824966937304,
+   "duckdb_index": 0.2662597899325192,
+   "sqlite_index": 0.02195146051235497
+  },
+  "rows": 1003214
  }
 }
