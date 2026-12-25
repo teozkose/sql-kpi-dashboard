@@ -1,0 +1,48 @@
+# Paths and parameters for the retail KPI warehouse. Relative paths start at the repo root.
+data:
+  raw: ~/.cache/sql-kpi-dashboard/transactions.parquet     # written by data/download.py
+  database: ~/.cache/sql-kpi-dashboard/retail.duckdb       # built from sql/
+
+paths:
+  sql: sql
+  metrics: metrics.yaml
+  results: results
+  docs: docs
+
+# Values the SQL models read as {{name}}.
+sql_params:
+  fy_prev_start: "2009-12-01"       # FY2010 = December 2009 to November 2010
+  fy_start: "2010-12-01"            # FY2011 = December 2010 to November 2011
+  data_end: "2011-12-01"            # exclusive: December 2011 stops on the 9th, so it is left out
+  lookback_months: 12               # RFM window before each snapshot
+  horizon_months: 3                 # how far ahead the value models predict
+  anomaly_window: 8                 # weeks in the rolling mean and standard deviation
+  anomaly_z: 2.5                    # flag a week when |z| is at least this
+  snapshots: ["2010-12-01", "2011-03-01", "2011-06-01", "2011-09-01", "2011-12-01"]
+
+value:
+  test_snapshots: ["2011-03-01", "2011-06-01", "2011-09-01"]   # each one trains only on earlier, finished snapshots
+  capture_share: 0.10               # headline metric: revenue held by the top 10% of predicted customers
+  gbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 20
+    n_jobs: 4
+  tuning:                           # customer-grouped 5-fold search inside the first training snapshot
+    max_depth: [2, 3, 4]
+    tweedie_variance_power: [1.3, 1.6]
+
+economics:                          # assumptions, not data: the dataset has no costs
+  margin: 0.40
+  margin_range: [0.30, 0.50]
+  contact_cost: 5.0                 # GBP per customer contacted in a win-back campaign
+
+evaluation:
+  n_boot: 1000
+  seed: 42
+
+benchmark:
+  repeats: 7
+  lookups: 200                      # point lookups per timing
