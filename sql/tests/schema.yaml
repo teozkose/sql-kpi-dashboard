@@ -1,0 +1,42 @@
+# Column tests. Each one becomes a query that must return zero rows (see warehouse.py).
+int_lines_classified:
+  unique: [row_id]
+  not_null: [row_id, invoice, stock_code, invoice_at, unit_price, status]
+  accepted_values:
+    status: [sale, return, "duplicate: sheet overlap", "duplicate: repeated line", not a product, bad quantity or price]
+dim_customer:
+  unique: [customer_id]
+  not_null: [customer_id, first_order_at, country]
+dim_product:
+  unique: [stock_code]
+  not_null: [stock_code]
+fct_orders:
+  unique: [invoice]
+  not_null: [invoice, order_at, order_value]
+  positive: [order_value, units]
+  accepted_values:
+    fiscal_year: [FY2010, FY2011]
+  relationships:
+    customer_id: dim_customer.customer_id
+fct_order_lines:
+  not_null: [invoice, stock_code]
+  positive: [quantity, unit_price]
+  relationships:
+    invoice: fct_orders.invoice
+    stock_code: dim_product.stock_code
+fct_returns:
+  not_null: [invoice, return_date]
+  positive: [returned_value]
+mart_rfm_customers:
+  unique: ["snapshot_date, customer_id"]
+  not_null: [recency_days, orders_12m, net_12m]
+  positive: [recency_days, orders_12m, tenure_days]
+  accepted_values:
+    segment: [Champions, Loyal, New or promising, At risk, Needs attention, Lapsed]
+    r_score: [1, 2, 3, 4, 5]
+    f_score: [1, 2, 3, 4, 5]
+    m_score: [1, 2, 3, 4, 5]
+mart_weekly_revenue:
+  unique: [week_start]
+mart_cohort_ltv:
+  unique: ["cohort_month, months_since"]

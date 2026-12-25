@@ -1,0 +1,70 @@
+# One place for every KPI formula. SQL models write {{metric.<name>}} and get the `sql` text below; the
+# dashboard and the README read the same file for labels, formats and definitions.
+#   source  the table (or mart) whose columns the formula uses
+#   format  gbp | gbp2 | count | ratio | pct
+revenue:
+  label: Revenue
+  sql: SUM(order_value)
+  source: fct_orders
+  format: gbp
+  definition: Quantity times unit price over all sale lines, guest checkouts included, before returns.
+orders:
+  label: Orders
+  sql: COUNT(*)
+  source: fct_orders
+  format: count
+  definition: Invoices with at least one valid sale line.
+customers:
+  label: Customers
+  sql: COUNT(DISTINCT customer_id)
+  source: fct_orders
+  format: count
+  definition: Distinct customer ids with an order. Guest checkouts have no id and are not counted.
+avg_order_value:
+  label: Average order value
+  sql: SUM(order_value) / COUNT(*)
+  source: fct_orders
+  format: gbp2
+  definition: Revenue divided by orders.
+revenue_per_customer:
+  label: Revenue per customer
+  sql: SUM(order_value) FILTER (WHERE customer_id IS NOT NULL) / COUNT(DISTINCT customer_id)
+  source: fct_orders
+  format: gbp
+  definition: Revenue from known customers divided by known customers.
+orders_per_customer:
+  label: Orders per customer
+  sql: COUNT(customer_id) / COUNT(DISTINCT customer_id)
+  source: fct_orders
+  format: ratio
+  definition: Orders from known customers divided by known customers.
+guest_revenue_share:
+  label: Guest revenue share
+  sql: COALESCE(SUM(order_value) FILTER (WHERE customer_id IS NULL), 0) / SUM(order_value)
+  source: fct_orders
+  format: pct
+  definition: Share of revenue from invoices without a customer id.
+return_rate:
+  label: Return rate
+  sql: returned_value / revenue
+  source: mart_kpi_summary, mart_monthly_revenue
+  format: pct
+  definition: Value of cancelled lines in the period divided by revenue in the same period.
+net_revenue:
+  label: Net revenue
+  sql: revenue - returned_value
+  source: mart_kpi_summary, mart_monthly_revenue
+  format: gbp
+  definition: Revenue minus the value of lines cancelled in the same period.
+retention_rate:
+  label: Cohort retention
+  sql: active_customers / cohort_size
+  source: mart_cohort_retention
+  format: pct
+  definition: Share of a first-order month's customers who order again N months later.
+cumulative_ltv:
+  label: Cumulative value per customer
+  sql: cumulative_net_revenue / cohort_size
+  source: mart_cohort_ltv
+  format: gbp
+  definition: Net revenue to date from a cohort divided by every customer who joined it, active or not.
