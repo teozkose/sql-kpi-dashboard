@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Rebuilds the database and reproduces every number, table and figure in the README from scratch.
+# Reproduces every number and figure from scratch; the same steps as `make all`.
 set -euo pipefail
 cd "$(dirname "$0")"
+export PYTHONPATH=src
 python data/download.py
-python -m src.etl
-python -m src.kpis
-python -m src.check_app
-python -m src.report
-jupyter nbconvert --to notebook --execute --inplace notebooks/01_analysis.ipynb --ExecutePreprocessor.timeout=600
-echo "done: see README.md and results/; start the dashboard with: streamlit run app.py"
+python -m retailkpi.pipeline build
+python -m retailkpi.pipeline run
+python -m retailkpi.pipeline report
+python -m retailkpi.pipeline app-check
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_analysis.ipynb --ExecutePreprocessor.timeout=600
+echo "done: see README.md, docs/index.html and results/"
